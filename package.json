@@ -1,0 +1,49 @@
+{
+  "name": "owl-rate-shield",
+  "version": "0.1.0",
+  "description": "Drop-in rate-limiting presets and middlewares for sensitive auth, webhook and AI endpoints.",
+  "license": "MIT",
+  "author": "Florian Sinama",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fsinama/owl-rate-shield.git"
+  },
+  "keywords": [
+    "rate-limit",
+    "security",
+    "middleware",
+    "gcra",
+    "redis",
+    "brute-force"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "lint": "biome check . && tsc -p tsconfig.json",
+    "format": "biome check --write .",
+    "test": "node --test \"test/**/*.test.ts\""
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@types/node": "^22.20.8",
+    "redis": "^6.4.0",
+    "typescript": "^7.0.2"
+  }
+}
